@@ -28,9 +28,5 @@
     "docs": "https://github.com/bondrogeen/vuesp.t-call-sim800-v13/blob/HEAD/DOCS.md"
   },
   "license": "MIT",
-  "template": {
-    "source": "github:bondrogeen/vuesp",
-    "ref": "master",
-    "commit": "ffe5e3cca22b25a37b724a2ba5530c8606a80906"
-  }
+  "ownerVerify": "vuesp-verify-f2cf860b7e9fa306bb127257d48043bc"
 }
