@@ -1,0 +1,49 @@
+.pio
+.vscode
+*/node_modules
+/build
+.env
+.env.local
+.env.*.local
+
+# IDE
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Dependencies
+node_modules/
+/firmware/
+dist/
+.turbo/
+
+# Firmware builds
+/firmware/*.bin
+/firmware/*.elf
+/data/
+/mklittlefs
+src/tests/test_runner
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Local agent instructions
+.opencode/
+
+# Local OpenSpec workspace
+openspec/

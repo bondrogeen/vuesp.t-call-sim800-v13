@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "project": {
+    "name": "vuesp.t-call-sim800-v13",
+    "board": "esp32",
+    "buildProfile": "standard",
+    "firmwareVersion": "6.8.1",
+    "deviceName": "vuesp.t-call",
+    "defaultEnv": "esp32"
+  },
+  "features": {
+    "dashboard": true,
+    "discovery": true,
+    "ethernet": false,
+    "modbus": false,
+    "script": true,
+    "serial": false
+  },
+  "enabledModules": [
+    "dashboard",
+    "discovery",
+    "script"
+  ],
+  "firmware": {
+    "files": [
+      "src/discovery",
+      "src/runner"
+    ],
+    "srcFilter": "+<*> -<tests/*> -<modbus/*> -<serial/*>"
+  },
+  "web": {
+    "pages": {
+      "gpio": true,
+      "settings": true,
+      "storage": true
+    },
+    "menu": [
+      {
+        "name": "menu.home",
+        "icon": "home",
+        "path": "/"
+      },
+      {
+        "name": "menu.dashboard",
+        "icon": "dashboard",
+        "path": "/dashboard/"
+      },
+      {
+        "name": "menu.script",
+        "icon": "script",
+        "path": "/script/"
+      },
+      {
+        "name": "menu.settings",
+        "icon": "settings",
+        "path": "/device/settings/"
+      },
+      {
+        "name": "menu.fs",
+        "icon": "storage",
+        "path": "/device/storage/"
+      },
+      {
+        "name": "GPIO",
+        "icon": "gpio",
+        "path": "/device/gpio/"
+      },
+      {
+        "name": "GSM",
+        "icon": "plug",
+        "path": "/device/gsm/"
+      }
+    ],
+    "servicePages": [
+      "settings",
+      "storage",
+      "gpio"
+    ],
+    "dashboardCards": [
+      "button",
+      "date",
+      "dimmer",
+      "info",
+      "input",
+      "list",
+      "chart"
+    ],
+    "locales": [
+      "ru",
+      "en"
+    ],
+    "disabledPages": [],
+    "droppedLocaleSections": [
+      "serial",
+      "modbus",
+      "eth"
+    ]
+  },
+  "warnings": []
+}

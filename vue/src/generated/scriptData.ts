@@ -1,0 +1,31 @@
+// AUTO-GENERATED from src/data/DataSchema.h — do not edit by hand.
+// Run: node scripts/generators/data-schema.mjs
+
+export const SCRIPT_DATA = [
+  { struct: 'device', name: 'analog', kind: 'uint', size: 2, writable: true },
+  { struct: 'device', name: 'now', kind: 'uint', size: 4, writable: false },
+  { struct: 'device', name: 'list', kind: 'uint', size: 4, writable: true },
+  { struct: 'device', name: 'message', kind: 'string', size: 32, writable: true },
+  { struct: 'info', name: 'firmware', kind: 'bytes', size: 3, writable: false },
+  { struct: 'info', name: 'totalBytes', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'usedBytes', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'id', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'uptime', kind: 'uint', size: 8, writable: false },
+  { struct: 'info', name: 'date', kind: 'uint', size: 4, writable: true },
+  { struct: 'info', name: 'name', kind: 'string', size: 20, writable: false },
+  { struct: 'info', name: 'board', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'freeHeap', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'minFreeHeap', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'maxBlock', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'stackFree', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'loopLastUs', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'loopMaxUs', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'loopP95Us', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'loopCount', kind: 'uint', size: 4, writable: false },
+  { struct: 'info', name: 'fragmentation', kind: 'uint', size: 2, writable: false },
+  { struct: 'info', name: 'clients', kind: 'uint', size: 1, writable: false },
+  { struct: 'info', name: 'scripts', kind: 'uint', size: 1, writable: false },
+  { struct: 'info', name: 'peers', kind: 'uint', size: 1, writable: false },
+  { struct: 'info', name: 'wifi', kind: 'uint', size: 1, writable: false },
+  { struct: 'info', name: 'diagnostics', kind: 'uint', size: 1, writable: false },
+] as const;

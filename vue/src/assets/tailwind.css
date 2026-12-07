@@ -1,0 +1,130 @@
+@import 'tailwindcss';
+@import 'vuesp-components/theme.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+html.is-iframe,
+html.is-iframe body {
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    @apply leading-[140%];
+  }
+
+  h1 {
+    @apply text-2xl md:text-3xl font-bold;
+  }
+  h2 {
+    @apply text-xl md:text-2xl font-bold;
+  }
+  h3 {
+    @apply text-lg md:text-xl font-bold;
+  }
+  h4 {
+    @apply text-base md:text-lg font-bold;
+  }
+  h5 {
+    @apply text-sm md:text-base font-bold;
+  }
+
+  .docs-content p {
+    @apply not-last:mb-4;
+  }
+  .docs-content h1,
+  h2,
+  h3 {
+    @apply not-last:mb-4;
+  }
+}
+
+.docs-content pre {
+  @apply border-gray-light-10 bg-gray-light-30 p-5 dark:border-gray-dark-30 dark:bg-white/[0.03] overflow-x-auto font-mono text-sm my-4;
+}
+
+.docs-content table {
+  @apply w-full border-collapse my-4;
+}
+
+.docs-content th {
+  @apply px-3 py-2.5 text-left border-y;
+}
+
+.docs-content td {
+  @apply px-3 py-2 border-b border-gray-light-10;
+}
+
+.docs-content blockquote {
+  @apply border-l-4 border-yellow-400 bg-yellow-50 px-4 py-2.5 rounded-r my-4;
+}
+
+.docs-content hr {
+  @apply border-t-2 border-gray-light-10 my-8;
+}
+
+.docs-content a {
+  @apply text-blue-600 underline;
+}
+
+.docs-content img {
+  @apply max-w-full h-auto rounded-lg my-4;
+}
+
+.docs-content strong {
+  @apply font-semibold;
+}
+
+.docs-content em {
+  @apply italic;
+}
+
+/*
+ * VSlider внутри строки GPIO: у нативного range на Linux тёмный трек,
+ * который не переключается темой. Строка рисует свой трек и заливку,
+ * поэтому нативный трек скрываем, а бегунок оставляем управляемым.
+ * Без этого правила светлая тема получает чёрную полосу.
+ */
+.gpio-range input[type='range'] {
+  appearance: none;
+  background: transparent;
+}
+
+.gpio-range input[type='range']::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.gpio-range input[type='range']::-moz-range-track {
+  height: 0.375rem;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.gpio-range input[type='range']::-webkit-slider-thumb {
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.3125rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-cyan-main);
+  box-shadow: var(--shadow-cyan-glow-xs);
+}
+
+.gpio-range input[type='range']::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-cyan-main);
+  box-shadow: var(--shadow-cyan-glow-xs);
+}

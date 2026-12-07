@@ -1,0 +1,74 @@
+id: modbus
+version: 1
+
+label:
+  ru: Modbus RTU
+  en: Modbus RTU
+description:
+  ru: Профиль, master/slave и регистры Modbus.
+  en: Profile, master/slave and Modbus registers.
+
+category: integration
+default: false
+removable: true
+
+requires:
+  board:
+    - esp32
+    - pico32
+    - esp32-c3-devkitm-1
+
+firmware:
+  files:
+    - src/modbus
+  srcFilter:
+    exclude:
+      - modbus/*
+  defines:
+    VUESP_MODBUS: 1
+
+web:
+  servicePages:
+    - modbus
+  locales:
+    - modbus
+
+script:
+  events:
+    - id: 20
+      name: modbus_read
+      args: [address, count, fc]
+      description: bank read / master poll update
+    - id: 21
+      name: modbus_write
+      args: [address, count, fc]
+      description: bank write / master write ack
+    - id: 22
+      name: modbus_error
+      args: [address, error]
+      description: master poll or write failure
+  functions:
+    - id: 9
+      name: mbRead
+      minArgs: 2
+      maxArgs: 3
+      ret: any
+      description: read bank or system register
+    - id: 10
+      name: mbWrite
+      minArgs: 3
+      maxArgs: 4
+      ret: int
+      description: write bank or queue master point
+    - id: 11
+      name: mbWritable
+      minArgs: 2
+      maxArgs: 3
+      ret: int
+      description: allow bank writes
+    - id: 12
+      name: mbQuality
+      minArgs: 1
+      maxArgs: 1
+      ret: int
+      description: point quality by address

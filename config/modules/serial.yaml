@@ -1,0 +1,31 @@
+id: serial
+version: 1
+
+label:
+  ru: Serial console
+  en: Serial console
+description:
+  ru: Последовательная консоль UART2 с настройками и обменом по WebSocket.
+  en: UART2 serial console with settings and WebSocket transport.
+
+category: integration
+default: false
+removable: true
+
+requires:
+  board:
+    - esp32
+    - pico32
+
+firmware:
+  files:
+    - src/serial
+  srcFilter:
+    exclude:
+      - serial/*
+
+web:
+  servicePages:
+    - serial
+  locales:
+    - serial

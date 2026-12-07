@@ -1,0 +1,62 @@
+{
+  "items": {
+    "DEF_MB_U16": {
+      "value": 0,
+      "group": "modbus",
+      "description": "unsigned 16-bit",
+      "result": "number"
+    },
+    "DEF_MB_S16": {
+      "value": 1,
+      "group": "modbus",
+      "description": "signed 16-bit",
+      "result": "number"
+    },
+    "DEF_MB_U32": {
+      "value": 2,
+      "group": "modbus",
+      "description": "unsigned 32-bit",
+      "result": "number"
+    },
+    "DEF_MB_S32": {
+      "value": 3,
+      "group": "modbus",
+      "description": "signed 32-bit",
+      "result": "number"
+    },
+    "DEF_MB_F32": {
+      "value": 4,
+      "group": "modbus",
+      "description": "float32",
+      "result": "number"
+    },
+    "DEF_MB_BOOL": {
+      "value": 5,
+      "group": "modbus",
+      "description": "boolean 0/1",
+      "result": "number"
+    },
+    "DEF_MB_STR": {
+      "value": 6,
+      "group": "modbus",
+      "description": "string, count registers",
+      "result": "string"
+    },
+    "DEF_MB_RAW": {
+      "value": 7,
+      "group": "modbus",
+      "description": "raw register bytes",
+      "result": "array"
+    }
+  },
+  "args": {
+    "mbRead": [
+      null,
+      "modbus"
+    ],
+    "mbWrite": [
+      null,
+      "modbus"
+    ]
+  }
+}

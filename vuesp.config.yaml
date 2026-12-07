@@ -1,0 +1,208 @@
+# yaml-language-server: $schema=./vuesp.config.schema.json
+# Single user-facing project configuration. Generated files must not be edited.
+# After editing run: cd vue && npm run config
+# For the full build run: cd vue && npm run build
+version: 1
+
+project:
+  name: vuesp.t-call-sim800-v13
+  # Board selects the default PlatformIO env; use `pio run -e <env>` to override.
+  board: esp32
+  buildProfile: standard
+  # firmwareVersion/deviceName feed the generated [common] section and build flags.
+  firmwareVersion: "6.8.1"
+  deviceName: "vuesp.t-call"
+
+features:
+  script: true
+  modbus: false
+  serial: false
+  discovery: true
+  dashboard: true
+  ethernet: false
+
+hardware:
+  # Board ports are declared in src/gpio/gpio.cpp:
+  #   GPIO4/5/23 and GPIO26/27 are the SIM800 control/UART lines,
+  #   GPIO21/22 are the IP5306 I2C bus. They stay in the service list.
+  pins: []
+  oneWireBuses: 1
+
+network:
+  wifi:
+    dhcp: true
+    ip: 192.168.1.12
+    subnet: 255.255.255.0
+    gateway: 192.168.1.1
+    dns: 8.8.8.8
+    ssid: ""
+    password: ""
+  ethernet:
+    enabled: false
+    dhcp: true
+    ip: 192.168.1.13
+    subnet: 255.255.255.0
+    gateway: 192.168.1.1
+    dns: 8.8.8.8
+  auth:
+    enabled: true
+    login: admin
+    password: admin
+  discovery:
+    enabled: true
+    interval: 5
+    port: 12345
+
+logging:
+  # 0 silent, 1 errors/boot, 2 events and script lifecycle, 3 per-port debug
+  level: 2
+
+script:
+  maxCodeBytes: 512
+  cacheSlots: 6
+  maxSavedScripts: 15
+  maxScripts: 15
+  maxContexts: 15
+  stackSize: 64
+  scratchBytes: 256
+  maxCallDepth: 4
+  vars:
+    u: 10
+    i: 10
+    f: 5
+    s: 2
+    a: 5
+    p: 40
+    e: 4
+    c: 4
+  maxStringLen: 160
+  maxArrayLen: 64
+  maxPwmValue: 255
+  maxExternalFunctions: 16
+  maxFunctionParams: 5
+  maxCallParams: 4
+  maxEventParams: 4
+  varPoolBytes: 4096
+  instrPerTick: 32
+  usPerTick: 300
+  updateBudgetUs: 3000
+  events:
+    - id: 1
+      name: btn
+      args: [gpio, value]
+      description: button edge
+    - id: 2
+      name: btn_c
+      args: [gpio, value, count]
+      description: button click
+    - id: 3
+      name: btn_l
+      args: [gpio, value]
+      description: button long press
+    - id: 4
+      name: btn_r
+      args: [gpio, value]
+      description: button hold repeat
+    - id: 6
+      name: time
+      args: [hours, minutes]
+      description: uptime clock
+    - id: 10
+      name: udp
+      args: [peer, type, size]
+      description: UDP packet
+    - id: 11
+      name: sms
+      args: [index]
+      description: incoming SMS stored in RAM
+  functions:
+    - id: 1
+      name: fade
+      minArgs: 3
+      maxArgs: 3
+      ret: int
+      description: PWM fade
+    - id: 2
+      name: udp
+      minArgs: 2
+      maxArgs: 2
+      ret: int
+      description: send UDP data
+    - id: 8
+      name: udpData
+      minArgs: 1
+      maxArgs: 1
+      ret: any
+      description: read UDP payload
+    - id: 14
+      name: ds
+      minArgs: 1
+      maxArgs: 1
+      ret: float
+      description: Dallas temperature
+    - id: 15
+      name: dsCount
+      minArgs: 0
+      maxArgs: 0
+      ret: uint
+      description: Dallas sensor count
+    - id: 30
+      name: smsSend
+      minArgs: 2
+      maxArgs: 2
+      ret: int
+      description: send SMS, returns 0 when queued
+    - id: 31
+      name: smsCount
+      minArgs: 0
+      maxArgs: 0
+      ret: uint
+      description: number of SMS stored in RAM
+    - id: 32
+      name: smsRead
+      minArgs: 1
+      maxArgs: 1
+      ret: string
+      description: SMS text by index
+    - id: 33
+      name: gsmCsq
+      minArgs: 0
+      maxArgs: 0
+      ret: int
+      description: signal level, -1 when the modem is off
+    - id: 34
+      name: gsmReg
+      minArgs: 0
+      maxArgs: 0
+      ret: int
+      description: network registration state
+    - id: 35
+      name: gsmPower
+      minArgs: 1
+      maxArgs: 1
+      ret: int
+      description: turn the modem on or off
+
+web:
+  menu:
+    auto: true
+    extra:
+      - name: GSM
+        icon: plug
+        path: /device/gsm/
+  pages:
+    gpio: true
+    settings: true
+    storage: true
+  dashboard:
+    cards:
+      - button
+      - date
+      - dimmer
+      - info
+      - input
+      - list
+      - chart
+  locales:
+    - ru
+    - en

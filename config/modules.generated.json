@@ -1,0 +1,200 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "id": "dashboard",
+      "label": {
+        "ru": "Dashboard",
+        "en": "Dashboard"
+      },
+      "description": {
+        "ru": "Панель с карточками устройств.",
+        "en": "Device dashboard with cards."
+      },
+      "category": "web",
+      "default": true,
+      "removable": true,
+      "requires": {},
+      "conflicts": {},
+      "firmware": {
+        "files": []
+      },
+      "web": {
+        "pages": [
+          "dashboard"
+        ]
+      }
+    },
+    {
+      "id": "discovery",
+      "label": {
+        "ru": "Discovery",
+        "en": "Discovery"
+      },
+      "description": {
+        "ru": "Поиск устройств Vuesp в локальной сети.",
+        "en": "Vuesp device discovery in the local network."
+      },
+      "category": "firmware",
+      "default": true,
+      "removable": true,
+      "requires": {},
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/discovery"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "discovery/*"
+          ]
+        }
+      },
+      "web": {}
+    },
+    {
+      "id": "ethernet",
+      "label": {
+        "ru": "Ethernet",
+        "en": "Ethernet"
+      },
+      "description": {
+        "ru": "Проводная сеть через LAN8720 и настройки PHY.",
+        "en": "Wired network over LAN8720 with PHY settings."
+      },
+      "category": "network",
+      "default": false,
+      "removable": true,
+      "requires": {
+        "board": [
+          "esp32",
+          "pico32"
+        ]
+      },
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/init"
+        ]
+      },
+      "web": {}
+    },
+    {
+      "id": "modbus",
+      "label": {
+        "ru": "Modbus RTU",
+        "en": "Modbus RTU"
+      },
+      "description": {
+        "ru": "Профиль, master/slave и регистры Modbus.",
+        "en": "Profile, master/slave and Modbus registers."
+      },
+      "category": "integration",
+      "default": false,
+      "removable": true,
+      "requires": {
+        "board": [
+          "esp32",
+          "pico32",
+          "esp32-c3-devkitm-1"
+        ]
+      },
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/modbus"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "modbus/*"
+          ]
+        },
+        "defines": {
+          "VUESP_MODBUS": 1
+        }
+      },
+      "web": {
+        "servicePages": [
+          "modbus"
+        ],
+        "locales": [
+          "modbus"
+        ]
+      }
+    },
+    {
+      "id": "script",
+      "label": {
+        "ru": "Bytecode ScriptRunner",
+        "en": "Bytecode ScriptRunner"
+      },
+      "description": {
+        "ru": "Локальные сценарии, пакет скриптов и выполнение на VM.",
+        "en": "Local scripts, script pack and VM execution."
+      },
+      "category": "firmware",
+      "default": true,
+      "removable": true,
+      "requires": {},
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/runner"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "runner/*"
+          ]
+        }
+      },
+      "web": {
+        "pages": [
+          "script"
+        ],
+        "locales": [
+          "script",
+          "scriptStudio"
+        ]
+      }
+    },
+    {
+      "id": "serial",
+      "label": {
+        "ru": "Serial console",
+        "en": "Serial console"
+      },
+      "description": {
+        "ru": "Последовательная консоль UART2 с настройками и обменом по WebSocket.",
+        "en": "UART2 serial console with settings and WebSocket transport."
+      },
+      "category": "integration",
+      "default": false,
+      "removable": true,
+      "requires": {
+        "board": [
+          "esp32",
+          "pico32"
+        ]
+      },
+      "conflicts": {},
+      "firmware": {
+        "files": [
+          "src/serial"
+        ],
+        "srcFilter": {
+          "exclude": [
+            "serial/*"
+          ]
+        }
+      },
+      "web": {
+        "servicePages": [
+          "serial"
+        ],
+        "locales": [
+          "serial"
+        ]
+      }
+    }
+  ]
+}

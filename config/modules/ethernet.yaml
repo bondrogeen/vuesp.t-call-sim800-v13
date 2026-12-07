@@ -1,0 +1,22 @@
+id: ethernet
+version: 1
+
+label:
+  ru: Ethernet
+  en: Ethernet
+description:
+  ru: Проводная сеть через LAN8720 и настройки PHY.
+  en: Wired network over LAN8720 with PHY settings.
+
+category: network
+default: false
+removable: true
+
+requires:
+  board:
+    - esp32
+    - pico32
+
+firmware:
+  files:
+    - src/init

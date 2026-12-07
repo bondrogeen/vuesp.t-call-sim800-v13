@@ -1,0 +1,30 @@
+[
+  {
+    "label": "mbRead",
+    "type": "func",
+    "insert": "mbRead(${0}, ${1})",
+    "detail": "mbRead(address, type, count?) => any",
+    "description": "Read bank or system register."
+  },
+  {
+    "label": "mbWrite",
+    "type": "func",
+    "insert": "mbWrite(${0}, ${1}, ${2})",
+    "detail": "mbWrite(address, type, value, count?) => int",
+    "description": "Write bank or queue master point."
+  },
+  {
+    "label": "mbWritable",
+    "type": "func",
+    "insert": "mbWritable(${0}, ${1})",
+    "detail": "mbWritable(start, count, enabled?) => int",
+    "description": "Allow bank writes."
+  },
+  {
+    "label": "mbQuality",
+    "type": "func",
+    "insert": "mbQuality(${0})",
+    "detail": "mbQuality(address) => int",
+    "description": "Point quality by address."
+  }
+]

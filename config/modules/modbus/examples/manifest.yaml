@@ -1,0 +1,5 @@
+examples:
+  - file: slave_bank.js
+    name: modbus_bank
+    default: true
+    order: 10

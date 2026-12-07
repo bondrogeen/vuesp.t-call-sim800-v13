@@ -1,0 +1,43 @@
+[
+  {
+    "id": "gsm.powered",
+    "name": "modem",
+    "type": "info",
+    "icon": "plug",
+    "args": ["gsm.powered", "gsm"],
+    "getTo": "v ? 'ON' : 'OFF'"
+  },
+  {
+    "id": "gsm.csq",
+    "name": "CSQ",
+    "type": "info",
+    "icon": "wifi",
+    "args": ["gsm.csq", "gsm"],
+    "getTo": "v >= 0 ? v : '—'"
+  },
+  {
+    "id": "gsm.unread",
+    "name": "SMS",
+    "type": "info",
+    "icon": "noti",
+    "args": ["gsm.unread", "gsm"],
+    "getTo": "v"
+  },
+  {
+    "id": "ports.35",
+    "name": "ADC 35",
+    "type": "info",
+    "icon": "gauge",
+    "args": ["ports.35.value"],
+    "getTo": "`${v}`"
+  },
+  {
+    "id": "device.now",
+    "name": "now",
+    "type": "date",
+    "icon": "timer",
+    "args": ["device.now", "device"],
+    "set": "({ ...b, now: v, command: CMD.SET})",
+    "getTo": "new Date(v * 1000).toLocaleDateString()"
+  }
+]

@@ -1,0 +1,105 @@
+{
+  "name": "vuesp.t-call-sim800-v13",
+  "version": "6.8.2",
+  "author": "bondrogeen",
+  "description": "Web UI for the LilyGo T-Call SIM800 V1.3 (ESP32 + SIM800L).",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bondrogeen/vuesp.t-call-sim800-v13"
+  },
+  "homepage": "https://vuesp.ru",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/bondrogeen/vuesp.t-call-sim800-v13/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "keywords": [
+    "vue",
+    "vuesp",
+    "esp",
+    "esp32",
+    "esp8266",
+    "webinterface",
+    "arduino"
+  ],
+  "scripts": {
+    "preview": "vite preview",
+    "build-web": "vue-tsc -b && vite build && node ./scripts/compress.mjs --dir ../data/www",
+    "prebuild-web": "npm run config && npm run manifest && npm run protocol && npm run data-schema",
+    "build": "npm run scripts && npm run build-web && npm run firmware",
+    "predev": "npm run config && npm run data-schema",
+    "dev": "vite",
+    "prefirmware": "npm run config",
+    "firmware": "cd ../ && sh scripts/script.sh build",
+    "scripts": "npm run config && npm run manifest && npm run increment && npm run recovery && npm run protocol && npm run data-schema && npm run default-scripts",
+    "config": "node ../scripts/generators/config.mjs && node ../scripts/generators/modbus-map.mjs",
+    "config:check": "node ../scripts/generators/config.mjs --check && node ../scripts/generators/modbus-map.mjs --check",
+    "config:preview": "node ../scripts/generators/config.mjs --preview",
+    "modbus-map": "node ../scripts/generators/modbus-map.mjs",
+    "modbus-map:check": "node ../scripts/generators/modbus-map.mjs --check",
+    "manifest": "node ../scripts/generators/script-manifest.mjs",
+    "manifest:check": "node ../scripts/generators/script-manifest.mjs --check",
+    "increment": "node ./scripts/increment.js",
+    "recovery": "node ./scripts/recovery.js /recovery/ ../src/pages",
+    "typecheck": "vue-tsc -b",
+    "lint": "eslint .",
+    "format": "prettier --write src/**/*.{vue,js,ts,json,css}",
+    "check": "npm run config:check && npm run manifest:check && npm run default-scripts:check && npm run data-schema:check && npm run typecheck && npm run lint",
+    "screen": "node ./scripts/screen/capture.mjs",
+    "screen:install": "playwright install chromium",
+    "screen:mock": "node ./scripts/screen/mock-device.mjs",
+    "dev:mock": "node ./scripts/screen/dev.mjs",
+    "tests": "cd ../src/tests && g++ -std=c++11 -DVUESP_LOG_LEVEL=3 -I.. -I. -o test_bytecode test_bytecode.cpp arduino_stub.cpp ../runner/bytecode/BytecodeFormat.cpp ../runner/bytecode/BytecodeInstruction.cpp ../runner/bytecode/BytecodeVerifier.cpp ../runner/bytecode/BytecodeVM.cpp && ./test_bytecode && g++ -std=c++11 -DVUESP_LOG_LEVEL=3 -I.. -I. -o test_bytecode_pack test_bytecode_pack.cpp ../runner/bytecode/BytecodeFormat.cpp ../runner/bytecode/BytecodePack.cpp && ./test_bytecode_pack && g++ -std=c++11 -DVUESP_LOG_LEVEL=3 -I.. -I. -o test_data test_data.cpp ../data/DataRegistry.cpp && ./test_data",
+    "test:script": "node --test src/lib/script/*.test.ts",
+    "lint:fix": "eslint . --fix",
+    "build:demo": "npm run config && npm run data-schema && npm run protocol && vite build --mode demo && node ./scripts/compress.mjs --dir ../demo-dist --keep",
+    "sync:demo": "rm -rf ../../vuesp.ru/public/demo-app && cp -r ../demo-dist ../../vuesp.ru/public/demo-app",
+    "demo": "npm run build:demo && npm run sync:demo",
+    "protocol": "node ./scripts/protocol-and-json.js",
+    "protocol:check": "node ./scripts/protocol-and-json.js --check",
+    "default-scripts": "node ../scripts/generators/default-scripts.mjs",
+    "default-scripts:check": "node ../scripts/generators/default-scripts.mjs --check",
+    "data-schema": "node ../scripts/generators/data-schema.mjs",
+    "data-schema:check": "node ../scripts/generators/data-schema.mjs --check"
+  },
+  "dependencies": {
+    "@vueuse/core": "13.9.0",
+    "pinia": "3.0.3",
+    "tailwindcss": "4.1.13",
+    "vue": "3.5.45",
+    "vue-router": "4.5.1",
+    "vuesp-components": "6.4.2",
+    "vuesp-struct": "^2.0.1"
+  },
+  "devDependencies": {
+    "@gfx/zopfli": "^1.0.15",
+    "@tailwindcss/vite": "^4.1.5",
+    "@types/websocket": "1.0.10",
+    "@vitejs/plugin-vue": "^5.2.2",
+    "@vue/eslint-config-typescript": "^14.9.0",
+    "@vue/tsconfig": "^0.7.0",
+    "eslint": "^9.39.0",
+    "eslint-plugin-vue": "^9.27.0",
+    "minify": "9.1.0",
+    "node-gzip": "^1.1.2",
+    "playwright": "^1.65.0",
+    "prettier": "^3.5.3",
+    "terser": "^5.51.2",
+    "typescript": "~5.9.3",
+    "unplugin-vue-components": "^32.1.0",
+    "unplugin-vue-router": "^0.12.0",
+    "vite": "^6.4.3",
+    "vue-tsc": "^3.3.14",
+    "ws": "^8.22.1",
+    "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.1"
+    }
+  }
+}

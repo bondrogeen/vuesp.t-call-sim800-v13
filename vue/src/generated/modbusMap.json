@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "hardware": {
+    "role": "off",
+    "rx": 27,
+    "tx": 14,
+    "de": -1,
+    "coils": {
+      "count": 0,
+      "source": "output",
+      "invert": false,
+      "label": ""
+    },
+    "discretes": {
+      "count": 0,
+      "source": "input",
+      "invert": false,
+      "label": ""
+    },
+    "adc": [],
+    "dac": []
+  },
+  "system": [
+    {
+      "register": 8,
+      "count": 3,
+      "type": "u16",
+      "access": "r",
+      "source": "firmware",
+      "index": 0,
+      "label": "modbus.sysFirmware"
+    },
+    {
+      "register": 11,
+      "count": 2,
+      "type": "u16",
+      "access": "r",
+      "source": "uptime",
+      "index": 0,
+      "label": "Uptime"
+    },
+    {
+      "register": 13,
+      "count": 1,
+      "type": "u16",
+      "access": "r",
+      "source": "address",
+      "index": 0,
+      "label": "Modbus address"
+    },
+    {
+      "register": 14,
+      "count": 1,
+      "type": "u16",
+      "access": "r",
+      "source": "baud",
+      "index": 0,
+      "label": "Baud rate"
+    },
+    {
+      "register": 15,
+      "count": 1,
+      "type": "u16",
+      "access": "r",
+      "source": "role",
+      "index": 0,
+      "label": "modbus.sysRole"
+    },
+    {
+      "register": 16,
+      "count": 1,
+      "type": "u16",
+      "access": "r",
+      "source": "lastError",
+      "index": 0,
+      "label": "modbus.sysLastError"
+    },
+    {
+      "register": 17,
+      "count": 1,
+      "type": "u16",
+      "access": "r",
+      "source": "requests",
+      "index": 0,
+      "label": "modbus.sysRequests"
+    },
+    {
+      "register": 18,
+      "count": 1,
+      "type": "u16",
+      "access": "r",
+      "source": "errors",
+      "index": 0,
+      "label": "modbus.sysErrors"
+    },
+    {
+      "register": 19,
+      "count": 2,
+      "type": "u16",
+      "access": "r",
+      "source": "rtc",
+      "index": 0,
+      "label": "RTC (Unix time)"
+    }
+  ],
+  "bank": {
+    "start": 100,
+    "count": 128
+  }
+}

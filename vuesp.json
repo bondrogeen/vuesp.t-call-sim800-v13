@@ -1,0 +1,36 @@
+{
+  "$schema": "https://vuesp.ru/schemas/vuesp.json",
+  "version": 1,
+  "repository": "https://github.com/bondrogeen/vuesp.t-call-sim800-v13",
+  "name": "vuesp.t-call-sim800-v13",
+  "summary": "LilyGo T-Call SIM800 V1.3: ESP32, SIM800L, Wi-Fi, локальный web UI Vuesp, статус модема и SMS из браузера и скриптов.",
+  "description": "## LilyGo T-Call SIM800 V1.3\n\nПлата на ESP32-WROVER с модемом SIM800L, питанием IP5306 и USB-UART CP2104. В проекте Vuesp она работает как локальное устройство с web UI: Wi-Fi AP+STA, dashboard, настройка GPIO, OTA и LittleFS без облака.\n\nМодем SIM800L выключен по умолчанию. Включение — кнопкой на `/device/gsm/` или функцией `gsmPower(1)`. Прошивка управляет POWER/PWRKEY/RST, выполняет AT-инициализацию и показывает состояние, CSQ, оператора и SIM.\n\nSMS: отправка из web UI и скриптов, приём в RAM (до 16 сообщений), событие `sms(index)`. Функции: `smsSend`, `smsCount`, `smsRead`, `gsmCsq`, `gsmReg`, `gsmPower`. Только латиница, GSM 7-bit, до 160 символов.\n\nПины V1.3: SIM800 TX 26, RX 27, PWRKEY 4, RST 5, POWER 23, IP5306 I2C 21/22. Свободные GPIO: 2 (выход), 15 (вход), 32/33 (входы), 34/35/36/39 (ADC).\n\nОграничения: SIM800L работает только в 2G; пики до 2 А требуют нормального питания; у V1.3 нет DTR/RI; GPRS/PPP и SIM PIN не поддерживаются.",
+  "descriptionEn": "## LilyGo T-Call SIM800 V1.3\n\nAn ESP32-WROVER board with a SIM800L modem, IP5306 power management and a CP2104 USB-UART bridge. This Vuesp project turns it into a local device with a web UI: Wi-Fi AP+STA, dashboard, GPIO setup, OTA and LittleFS — no cloud required.\n\nThe SIM800L is off by default. Power it on from `/device/gsm/` or with `gsmPower(1)`. The firmware drives POWER/PWRKEY/RST, runs AT initialization and reports state, CSQ, operator and SIM status.\n\nSMS: send from the web UI and scripts, receive into RAM (up to 16 messages) with an `sms(index)` event. Functions: `smsSend`, `smsCount`, `smsRead`, `gsmCsq`, `gsmReg`, `gsmPower`. Latin GSM 7-bit only, up to 160 characters.\n\nV1.3 pins: SIM800 TX 26, RX 27, PWRKEY 4, RST 5, POWER 23, IP5306 I2C 21/22. Free GPIO: 2 (output), 15 (input), 32/33 (inputs), 34/35/36/39 (ADC).\n\nLimitations: SIM800L is 2G-only; 2 A peaks need a solid power source; V1.3 has no DTR/RI; GPRS/PPP and SIM PIN are not supported.",
+  "screenshots": [],
+  "platforms": [
+    "ESP32"
+  ],
+  "tags": [
+    "esp32",
+    "sim800",
+    "gsm",
+    "sms",
+    "2g",
+    "t-call",
+    "lilygo",
+    "vuesp"
+  ],
+  "firmware": {
+    "version": "6.8.1",
+    "board": "esp32"
+  },
+  "links": {
+    "docs": "https://github.com/bondrogeen/vuesp.t-call-sim800-v13/blob/HEAD/DOCS.md"
+  },
+  "license": "MIT",
+  "template": {
+    "source": "github:bondrogeen/vuesp",
+    "ref": "master",
+    "commit": "ffe5e3cca22b25a37b724a2ba5530c8606a80906"
+  }
+}
